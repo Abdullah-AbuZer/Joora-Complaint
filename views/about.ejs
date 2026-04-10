@@ -1,0 +1,91 @@
+<%- include('./partials/header') %>
+ 
+<head>
+  <title>About - Joora</title>
+ 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+ 
+  <style>
+    .hero { background-color: #0a1628; color: white; padding: 80px 0; }
+    .member-card { border-left: 4px solid #0a1628; padding: 16px; background: #b0b0b0; border-radius: 8px; }
+    .tech-badge { background-color: #f97316; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin: 4px; }
+  </style>
+</head>
+ 
+<body>
+ 
+  <!-- HERO -->
+  <section class="hero text-center">
+    <div class="container">
+      <h1 class="mb-3" style="color: #f97316;">About Joora</h1>
+      <p class="lead mb-4">
+        Learn about our mission, our team, and the technology behind this platform.
+      </p>
+    </div>
+  </section>
+ 
+  <!-- MISSION + PROBLEM -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 style="color: #0a1628;">Our Mission</h2>
+      <p class="text-muted mt-3">
+        Joora empowers citizens to quickly report city issues and track them to resolution
+        without calls, paperwork, or delays. Joora bridges this gap by connecting people
+        directly with city authorities, making complaint reporting simple, fast, and transparent,
+        helping create cleaner, safer, and better organized communities.
+      </p>
+    </div>
+  </section>
+ 
+  <!-- MEET THE DEVELOPERS -->
+  <section class="py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+      <h2 class="mb-2 text-center" style="color: #0a1628;">Meet the Developers</h2>
+      <p class="text-center text-muted mb-4">Five students, each responsible for a part of this project.</p>
+ 
+      <%
+        var team = [
+          { name: 'Eyass', id: '202410122', role: 'App, Index, Home Page'},
+          { name: 'Abdullah', id: '202410182', role: 'Header, Footer, 404 Page'},
+          { name: 'Hisham',id: '202410694', role: 'Features & Items Page' },
+          { name: 'Zaid', id: '202410477', role: 'Contact Page, Routes' },
+          { name: 'Ehab', id: '202111470', role: 'About Page'},
+        ];
+      %>
+ 
+      <div class="row g-3">
+        <% for (var i = 0; i < team.length; i++) { %>
+          <div class="col-md-4 <% if (i === 3) { %>offset-md-2<% } %>">
+            <div class="member-card">
+              <h5 style="color: #0d2953;"><%= team[i].name %></h5>
+              <p class="mb-1 text-muted"><strong>ID:</strong> <%= team[i].id %></p>
+              <p class="mb-0 text-muted"><strong>Role:</strong> <%= team[i].role %></p>
+            </div>
+          </div>
+        <% } %>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- TECH STACK -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 style="color: #0a1628;">Technology Stack</h2>
+      <p class="text-muted mt-2 mb-4">This project is built using the following technologies:</p>
+ 
+      <%
+        var techStack = ['Node.js', 'Express.js', 'EJS', 'Bootstrap'];
+      %>
+ 
+      <% for (var j = 0; j < techStack.length; j++) { %>
+        <span class="tech-badge"><%= techStack[j] %></span>
+      <% } %>
+ 
+    </div>
+  </section>
+ 
+</body>
+ 
+ 
+  <%- include('./partials/footer') %>
