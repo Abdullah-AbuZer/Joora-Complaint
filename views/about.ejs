@@ -56,7 +56,7 @@
       <div class="row g-3">
         <% for (var i = 0; i < team.length; i++) { %>
           <div class="col-md-4 <% if (i === 3) { %>offset-md-2<% } %>">
-            <div class="member-card">
+            <div style="background-color: rgb(230, 230, 230);" class="member-card">
               <h5 style="color: #0d2953;"><%= team[i].name %></h5>
               <p class="mb-1 text-muted"><strong>ID:</strong> <%= team[i].id %></p>
               <p class="mb-0 text-muted"><strong>Role:</strong> <%= team[i].role %></p>

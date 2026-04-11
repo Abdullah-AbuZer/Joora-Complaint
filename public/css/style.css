@@ -1,0 +1,18 @@
+
+/*Contact CSS*/
+
+.form-container {
+    border : 2px solid #0a1628; /* border-line :solid*/ 
+    background-color: rgb(246, 244, 239);
+    border-radius: 15px;
+    max-width: 700px; /* but stop at 700px, do not become bigger */
+    height: auto; /* set height automatically from the content inside */
+    padding: 20px; /* empty space INSIDE the box, between the border and the form */
+
+   
+    
+}
+
+.label-design {
+    color : #0a1628;
+}

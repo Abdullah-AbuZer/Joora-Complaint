@@ -1,0 +1,66 @@
+<%- include('./partials/header') %>
+
+
+<!-- Hero section -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="mb-3">Features</h1>
+    <p class="lead">See what Joora can do for your city.</p>
+  </div>
+</section>
+
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">What You Can Do With Joora</h2>
+
+    <%
+      var features = [
+        { title: "Report Problems",     desc: "Easily submit complaints about potholes, garbage, broken lights, and more." },
+        { title: "Track Your Reports",  desc: "Follow the status of your complaint from submitted to resolved." },
+        { title: "Upload Photos",       desc: "Attach a photo so authorities can see the issue clearly." },
+        { title: "Location Tagging",    desc: "Pin the exact location of the problem on a map." },
+        { title: "Get Notifications",   desc: "Receive updates when your complaint status changes." },
+        { title: "Community Dashboard", desc: "View all reported issues in your neighborhood." }
+      ];
+    %>
+
+    <div class="row g-3">
+      <!-- For loop for each feature -->
+      <% for (var i = 0; i < features.length; i++) { %>
+        <div class="col-md-4">
+          <div style="background-color: rgb(230, 230, 230); "class="problem-card">
+            <h5 style="color: #0d2953;"><%= features[i].title %></h5>
+            <p class="mb-0 text-muted"><%= features[i].desc %></p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Complaints section -->
+<section class="py-5" style="background-color: #f0f0f0;">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">Sample Complaints</h2>
+
+    <div class="row g-3">
+      <!-- For loop for each complaint item -->
+      <% for (var i = 0; i < items.length; i++) { %>
+        <div class="col-md-4">
+          <div style="background-color:rgb(230, 230, 230)" class="problem-card">
+            <h5 style="color: #0d2953;"><%= items[i].title %></h5>
+            <p class="mb-0 text-muted">Status: <%= items[i].status %></p>
+            <a href="/item/<%= items[i].id %>" class="btn btn-orange btn-sm mt-2">View Details</a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+
+
+<%- include('./partials/footer') %>

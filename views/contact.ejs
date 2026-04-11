@@ -1,0 +1,78 @@
+<!-- no need to rewrite the <html> <body> .. , because they are already written in the header and footer-->
+<%- include('./partials/header') %> <!--this adds the header file to the contact file-->
+
+<div class=" text-center mt-4 mb-4  ">
+    <!-- text-center ==> center the text
+         mt-4 ==> margin top 4
+         mb-4 ==> margin buttom 4  -->
+    <h1><b>Get In Touch</b></h1>
+    <p>do not hesitate to contact us </p>  
+</div>
+
+<div class=" container form-container "><!--container to contain everything(padding/responsive/max-width)-->
+    <form > <!--a form for the user to enter data (action is the path that the form will be submitted to)-->
+    <div class = "row"> <!--first row containt 12 columns ,6 for the email and the other 6 for the full name-->
+       <div class = "col-md-6"><!--Email-->
+            <label for="email" class="mb-2 mt-3 label-design" ><b>Email Address</b></label>
+            <input id="email" type="email" class="form-control"  placeholder="example@gmail.com" name="Email" required>
+            <!--form-control  ==> make the input a block level display and gives it a simple design(for border/border-radius/padding) and a 100% width -->
+            <!--((name)) = "Email" ,is needed for each input because without it there will be no key for the input value -->
+
+       </div>
+       
+       <div class = "col-md-6"><!--full name-->
+            <label for="name" class="mb-2 mt-3  label-design"><b>Full Name</b></label>
+            <input id="name" type="text" class="form-control" placeholder="Ahmed Ali" name="Full name"required>
+            <!--((name)) = "Full name" ,is needed for each input because without it there will be no key for the input value-->
+
+
+        </div>
+    </div>
+    <div class = "row"> <!-- second row for the issue location-->
+        <div class = "col-12">
+            <label for="issue-location" class="mb-2 mt-3 fw-bold  label-design">Issue Location</label>
+            <input id="issue-location" type="text" class="form-control" placeholder="City/Neighborhood/Street" name="Issue location"required>
+        </div>
+    </div>
+
+  
+
+    <div class = "row"> <!-- third row for the issue type-->
+       <div class="col-md-6">
+          <label for="issueType" class="mb-2 mt-3 fw-bold label-design" >Issue Category</label>
+          <!--you can use (fw-bold) instead of using <b></b> -->
+          <select id="issueType" class="form-select" name="Issue Category" required>
+            <option selected disabled value="">Choose the type of problem</option>
+            <% 
+              var categories = ['🚧 Pothole', '💡 Streetlight', '🗑️ Garbage', '💧 Water Leakage', '🛑 Damaged Signs', '⚠️ Other']; 
+              for (var i = 0; i < categories.length; i++) { 
+            %>
+              <option value="<%= categories[i] %>"><%= categories[i] %></option>
+            <% } %>
+          </select>
+          <!-- we use (<% %>) ==> for the javascript code only
+               we use (<%= %>)==> when there is a changeble value we want to print -->
+        </div>
+      
+
+    </div><!--fourth row for the description-->
+    <div class = "row">
+       <div class = "col-12">
+            <label for="Description" class="mb-2 mt-3 fw-bold label-design">Description</label>
+            <textarea id="Description" rows="3" class="form-control" name="Description" required></textarea>
+        </div>
+    </div>
+
+    <div class = "row"> <!--fifth row for the submit button-->
+        <div class = "col-12">
+            <button class = "btn mt-3 w-100 fw-bold" style="background-color:#0a1628 ;color:white;" type="submit">Submit</button>
+            <!--btn ==> to give a simple design to the button (cursor/border-radius/padding)
+                mt-3 ==> top margin
+                w-100 ==> 100% width
+                fw-bold ==> bold text -->
+        </div>
+    </div>
+    </form>
+</div>
+
+<%- include('./partials/footer') %> <!--this adds the footer file to the contact file-->
