@@ -1,0 +1,199 @@
+<%- include('./partials/header') %>
+
+<!-- Hero section -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="mb-3">Admin Panel</h1>
+    <p class="lead">Manage all reports and users from one place.</p>
+  </div>
+</section>
+
+<!-- Summary Cards -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">Overview</h2>
+    <div class="row g-3 text-center">
+
+      <div class="col-md-4">
+        <div class="problem-card" style="background-color: rgb(230, 230, 230);">
+          <h2 style="color: #0d2953; font-size: 2.5rem;"><%= totalReports %></h2>
+          <p class="mb-0 fw-bold" style="color: #0d2953;">Total Reports</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="problem-card" style="background-color: rgb(230, 230, 230);">
+          <h2 style="color: #f91616; font-size: 2.5rem;"><%= openReports %></h2>
+          <p class="mb-0 fw-bold" style="color: #0d2953;">Open</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="problem-card" style="background-color: rgb(230, 230, 230);">
+          <h2 style="color: #f97316; font-size: 2.5rem;"><%= inProgressReports %></h2>
+          <p class="mb-0 fw-bold" style="color: #0d2953;">In Progress</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="problem-card" style="background-color: rgb(230, 230, 230);">
+          <h2 style="color: green; font-size: 2.5rem;"><%= resolvedReports %></h2>
+          <p class="mb-0 fw-bold" style="color: #0d2953;">Resolved</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="problem-card" style="background-color: rgb(230, 230, 230);">
+          <h2 style="color: #0d2953; font-size: 2.5rem;"><%= totalUsers %></h2>
+          <p class="mb-0 fw-bold" style="color: #0d2953;">Registered Users</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- All Reports Table -->
+<section class="py-5" style="background-color: #f0f0f0;">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">All Reports</h2>
+
+    <% if (allReports.length > 0) { %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" style="background-color: white;">
+        <thead style="background-color: #0a1628; color: white;">
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Update Status</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i = 0; i < allReports.length; i++) { %>
+          <tr>
+            <td>#<%= allReports[i].web_id %></td>
+            <td><%= allReports[i].title %></td>
+            <td><%= allReports[i].category %></td>
+            <td><%= allReports[i].location.city %>, <%= allReports[i].location.area %></td>
+            <!-- date is already a "YYYY-MM-DD" string from the getter in report.js -->
+            <td><%= allReports[i].date %></td>
+
+            <!-- Status badge -->
+            <td>
+              <% if (allReports[i].status === "Open") { %>
+                <span style="background-color: #f91616; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;"><%= allReports[i].status %></span>
+              <% } else if (allReports[i].status === "In Progress") { %>
+                <span style="background-color: #f97316; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;"><%= allReports[i].status %></span>
+              <% } else { %>
+                <span style="background-color: green; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;"><%= allReports[i].status %></span>
+              <% } %>
+            </td>
+
+            <!-- Update Status form -->
+            <td>
+              <form action="/admin/status/<%= allReports[i].web_id %>" method="POST" style="display: flex; gap: 6px; align-items: center;">
+                <select name="status" class="form-select form-select-sm" style="min-width: 120px;">
+                  <option value="Open"        <%= allReports[i].status === "Open"        ? "selected" : "" %>>Open</option>
+                  <option value="In Progress" <%= allReports[i].status === "In Progress" ? "selected" : "" %>>In Progress</option>
+                  <option value="Resolved"    <%= allReports[i].status === "Resolved"    ? "selected" : "" %>>Resolved</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-orange">Save</button>
+              </form>
+            </td>
+
+            <!-- Delete button -->
+            <td>
+              <a href="/admin/delete/<%= allReports[i].web_id %>"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete report #<%= allReports[i].web_id %>?')">
+                Delete
+              </a>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+      <div class="problem-card text-center" style="background-color: rgb(230, 230, 230);">
+        <h5 style="color: #0d2953;">No reports in the database yet.</h5>
+        <p class="mb-0 text-muted">Reports submitted through the contact form will appear here.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- All Users Table -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">Registered Users</h2>
+
+    <% if (allUsers.length > 0) { %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" style="background-color: white;">
+        <thead style="background-color: #0a1628; color: white;">
+          <tr>
+            <th>#</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Manage Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (var i = 0; i < allUsers.length; i++) { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><%= allUsers[i].name.first %></td>
+            <td><%= allUsers[i].name.last %></td>
+            <td><%= allUsers[i].email %></td>
+
+            <!-- Role badge -->
+            <td>
+              <% if (allUsers[i].isAdmin) { %>
+                <span style="background-color: #0a1628; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;">Admin</span>
+              <% } else { %>
+                <span class="text-muted" style="font-size: 0.85rem;">User</span>
+              <% } %>
+            </td>
+
+            <!-- Make Admin / Remove Admin button -->
+            <td>
+              <% if (allUsers[i].isAdmin) { %>
+                <!-- This user is already an admin — show Remove Admin button -->
+                <!-- We pass the MongoDB _id so the route knows which user to update -->
+                <a href="/admin/removeadmin/<%= allUsers[i]._id %>"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Remove admin rights from <%= allUsers[i].name.first %>?')">
+                  Remove Admin
+                </a>
+              <% } else { %>
+                <!-- This user is a regular user — show Make Admin button -->
+                <a href="/admin/makeadmin/<%= allUsers[i]._id %>"
+                   class="btn btn-sm btn-orange"
+                   onclick="return confirm('Make <%= allUsers[i].name.first %> an admin?')">
+                  Make Admin
+                </a>
+              <% } %>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+      <div class="problem-card text-center" style="background-color: rgb(230, 230, 230);">
+        <h5 style="color: #0d2953;">No registered users yet.</h5>
+        <p class="mb-0 text-muted">Users who register will appear here.</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

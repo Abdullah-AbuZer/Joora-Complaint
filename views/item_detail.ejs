@@ -1,0 +1,46 @@
+<%- include('./partials/header') %>
+<section class="py-5">
+  <div class="container">
+
+    <!-- Back button -->
+    <a href="/features" style="color: #f97316; text-decoration: none;">&larr; Back to Features</a>
+
+    <!-- Report ID and title -->
+    <!-- web_id is the human-readable number; MongoDB's _id is not shown to users -->
+    <p class="mt-3 mb-1" style="color: #888; font-size: 0.9rem; font-weight: 600;">ID #<%= item.web_id %></p>
+    <h1 class="mt-0" style="color: #0a1628;"><%= item.title %></h1>
+
+    <!-- Status badge -->
+    <p class="mt-2">
+      <strong>Status:</strong>
+      <% if (item.status === "Open") { %>
+        <span style="background-color: #f91616; color: white; padding: 4px 12px; border-radius: 12px; font-weight: bold;"><%= item.status %></span>
+      <% } else if (item.status === "In Progress") { %>
+        <span style="background-color: #f97316; color: white; padding: 4px 12px; border-radius: 12px; font-weight: bold;"><%= item.status %></span>
+      <% } else { %>
+        <span style="background-color: green; color: white; padding: 4px 12px; border-radius: 12px; font-weight: bold;"><%= item.status %></span>
+      <% } %>
+    </p>
+
+    <!-- Report details card -->
+    <div style="background-color: rgb(230, 230, 230);" class="problem-card mt-4">
+
+      <h5 style="color: #0d2953;">Description</h5>
+      <p class="text-muted"><%= item.description || "No description provided." %></p>
+
+      <h5 style="color: #0d2953;">Location</h5>
+      <!-- location is a nested object: { city, area, street } -->
+      <p class="text-muted"><%= item.location.city %>, <%= item.location.area %>, <%= item.location.street %></p>
+
+      <h5 style="color: #0d2953;">Category</h5>
+      <p class="text-muted"><%= item.category %></p>
+
+      <h5 style="color: #0d2953;">Date Reported</h5>
+      <!-- item.date is already a "YYYY-MM-DD" string because of the getter in report.js -->
+      <p class="text-muted mb-0"><%= item.date %></p>
+
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

@@ -1,0 +1,9 @@
+//i want to ignore all the files in the node_modules folder and the package-lock.json file and the package.json file and the .env file and the .vscode folder and the dist folder and the build folder and the coverage folder and the .idea folder and the .DS_Store file
+node_modules/
+//the env file contains sensitive information such as API keys and database credentials
+
+
+# Environment variables /Ignore DB Connection String
+DBConnectionString.env
+.env
+*.env

@@ -1,0 +1,51 @@
+<%- include('./partials/header') %>
+
+<div class="text-center mt-4 mb-4">
+  <h1><b>Login to Your Account</b></h1>
+  <p>Access your Joora account to manage reports</p>
+</div>
+
+<div class="container form-container">
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+  
+  <% if (typeof success !== 'undefined') { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+
+  <form action="/login" method="POST">
+    
+    <div class="row">
+      <div class="col-12">
+        <label class="mb-2 mt-3 fw-bold">Email</label>
+        <input type="email" class="form-control" name="email" placeholder="example@gmail.com" required>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-12">
+        <label class="mb-2 mt-3 fw-bold">Password</label>
+        <input type="password" class="form-control" name="password" placeholder="********" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <button type="submit" class="btn mt-4 mb-4 w-100 fw-bold" style="background-color:#0a1628; color:white;">
+          Login
+        </button>
+      </div>
+    </div>
+    
+
+    <div class="row">
+      <div class="col-12 text-center">
+        <p class="text-muted">Don't have an account? <a href="/register" style="color: #f97316;">Register here</a></p>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<%- include('./partials/footer') %>

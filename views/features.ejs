@@ -1,0 +1,84 @@
+<%- include('./partials/header') %>
+
+
+<!-- Hero section -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="mb-3">Features</h1>
+    <p class="lead">See what Joora can do for your city.</p>
+  </div>
+</section>
+
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">What You Can Do With Joora</h2>
+
+    <%
+      var features = [
+        { title: "Report Problems",     desc: "Easily submit complaints about potholes, garbage, broken lights, and more." },
+        { title: "Track Your Reports",  desc: "Follow the status of your complaint from submitted to resolved." },
+        { title: "Upload Photos",       desc: "Attach a photo so authorities can see the issue clearly." },
+        { title: "Location Tagging",    desc: "Pin the exact location of the problem on a map." },
+        { title: "Get Notifications",   desc: "Receive updates when your complaint status changes." },
+        { title: "Community Dashboard", desc: "View all reported issues in your neighborhood." }
+      ];
+    %>
+
+    <div class="row g-3">
+      <% for (var i = 0; i < features.length; i++) { %>
+        <div class="col-md-4">
+          <div style="background-color: rgb(230, 230, 230);" class="problem-card">
+            <h5 style="color: #0d2953;"><%= features[i].title %></h5>
+            <p class="mb-0 text-muted"><%= features[i].desc %></p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" style="background-color: #f0f0f0;">
+  <div class="container">
+    <h2 class="mb-4 text-center" style="color: #0a1628;">Sample Complaints</h2>
+
+    <%- include('./partials/search_box', { search: search, searchBy: searchBy }) %>
+
+    <% if (search) { %>
+      <p class="search-results-text text-center">
+        Showing results for "<%= search %>" in <strong><%= searchBy %></strong>.
+      </p>
+    <% } %>
+
+    <% if (items.length > 0) { %>
+    <div class="row g-3">
+      <% for (var i = 0; i < items.length; i++) { %>
+        <div class="col-md-4">
+          <div style="background-color: rgb(230, 230, 230);" class="problem-card">
+            <!-- Use web_id (human-readable number) instead of MongoDB's _id -->
+            <p class="mb-1" style="color: #888; font-size: 0.8rem; font-weight: 600;">ID #<%= items[i].web_id %></p>
+            <h5 style="color: #0d2953;"><%= items[i].title %></h5>
+            <% if (items[i].status === "Open") { %>
+              <p style="color: #f91616;" class="mb-0">Status: <%= items[i].status %></p>
+            <% } else if (items[i].status === "In Progress") { %>
+              <p style="color: #f97316;" class="mb-0">Status: <%= items[i].status %></p>
+            <% } else { %>
+              <p style="color: #00ac00;" class="mb-0">Status: <%= items[i].status %></p>
+            <% } %>
+            <a href="/item/<%= items[i].web_id %>" class="btn btn-orange btn-sm mt-2">View Details</a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+    <% } else { %>
+      <div class="problem-card text-center search-empty-state" style="background-color: rgb(230, 230, 230);">
+        <h5 style="color: #0d2953;">No complaints matched your search.</h5>
+        <p class="mb-3 text-muted">Try a different keyword or switch the search category from the filter menu.</p>
+        <a href="/features" class="btn btn-orange btn-sm">Clear Search</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+
+<%- include('./partials/footer') %>

@@ -1,0 +1,92 @@
+<%- include('./partials/header') %>
+
+<div class="text-center mt-4 mb-4">
+  <h1><b>Report Statistics</b></h1>
+  <p class="text-muted">Overview of all submitted reports</p>
+</div>
+
+<div class="container mb-5">
+  <div class="row g-3 text-center">
+
+    <div class="col-md-3">
+      <div class="p-4" style="background-color: #0a1628; color: white; border-radius: 10px;">
+        <h2><%= total %></h2>
+        <p class="mb-0">Total Reports</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="p-4" style="background-color: #f97316; color: white; border-radius: 10px;">
+        <h2><%= open %></h2>
+        <p class="mb-0">Open</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="p-4" style="background-color: #f97316; color: white; border-radius: 10px;">
+        <h2><%= inProgress %></h2>
+        <p class="mb-0">In Progress</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="p-4" style="background-color: #0a1628; color: white; border-radius: 10px;">
+        <h2><%= resolved %></h2>
+        <p class="mb-0">Resolved</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- النسب -->
+<div class="container mt-4 mb-4">
+  <h4 class="text-center mb-3" style="color: #0a1628;">Status Breakdown</h4>
+  
+  <div class="mb-3">
+    <div class="d-flex justify-content-between">
+      <span>Open</span>
+      <span><%= openPercent %>%</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" style="width: <%= openPercent %>%; background-color: #f97316;"></div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <div class="d-flex justify-content-between">
+      <span>In Progress</span>
+      <span><%= inProgressPercent %>%</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" style="width: <%= inProgressPercent %>%; background-color: #0a1628;"></div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <div class="d-flex justify-content-between">
+      <span>Resolved</span>
+      <span><%= resolvedPercent %>%</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" style="width: <%= resolvedPercent %>%; background-color: #198754;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <h4 class="text-center mb-3" style="color: #0a1628;">Reports by Category</h4>
+  <div class="row justify-content-center g-3">
+    <% for (var i = 0; i < categories.length; i++) { %>
+      <div class="col-md-3 text-center">
+        <div class="p-4" style="background-color: <%=i ===0?'#f97316':'#0a1628' %>; color:white;border-radius:10px;">
+          <h4><%= categories[i]._id %></h4>
+          <p class="mb-0"><%= categories[i].count %> Reports</p>
+          <% if (i === 0) { %><small style="color:#0a1628; font-weight: bold;">Most Reported</small><% } %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+
+<%- include('./partials/footer') %>

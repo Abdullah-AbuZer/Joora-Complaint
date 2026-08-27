@@ -1,0 +1,91 @@
+<%- include('./partials/header') %>
+
+  <!-- Access denied message — only shown when an unauthorized user tries to reach /admin -->
+  <!-- accessError is passed from the home route in index.js, not from req directly -->
+  <% if (typeof accessError !== 'undefined' && accessError) { %>
+    <div class="alert alert-danger text-center mb-0" style="border-radius: 0;">
+      <%= accessError %>
+    </div>
+  <% } %>
+
+  <!-- HERO -->
+  <section class="hero text-center">
+    <div class="container">
+      <h1 class="mb-3">Welcome to Joora</h1>
+      <p class="lead mb-4">
+        A simple way to report city problems and help improve your neighborhood.
+      </p>
+      <a href="/contact" class="btn btn-orange btn-lg">Report a Problem</a>
+    </div>
+  </section>
+
+  <!-- PROBLEM DESCRIPTION -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 style="color: #0a1628;">The Problem</h2>
+      <p class="text-muted mt-3">
+        Many city issues go unreported or take too long to be fixed.
+        People often don't know where to report problems like potholes, garbage, or broken street lights.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURES / PROBLEMS -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="mb-4 text-center" style="color: #0a1628;">Common Problems We Handle</h2>
+
+      <div class="row g-3">
+
+        <% var problems = ['Potholes', 'Garbage', 'Broken Street Lights']; %>
+
+        <% for (var i = 0; i < problems.length; i++) { %>
+          <div class="col-md-4">
+            <div style="background-color: rgb(230, 230, 230);" class="problem-card">
+              <h5 style="color: #0d2953;"><%= problems[i] %></h5>
+              <p class="mb-0 text-muted">
+                Citizens can report this issue directly through Joora.
+              </p>
+            </div>
+          </div>
+        <% } %>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-5" style="background-color: #0a1628;">
+    <div class="container text-center" style="color: white;">
+      <h2 style="color: #ffffff;">How It Works</h2>
+
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h5>1. Submit</h5>
+          <p>Report a problem using a simple form.</p>
+        </div>
+
+        <div class="col-md-4">
+          <h5>2. Review</h5>
+          <p>Your report is reviewed by the system.</p>
+        </div>
+
+        <div class="col-md-4">
+          <h5>3. Fix</h5>
+          <p>Authorities take action to solve the issue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="py-5 text-center">
+    <div class="container">
+      <h2 style="color: #0a1628;">Why Joora?</h2>
+      <p class="text-muted mt-3">
+        Joora connects citizens with city services, making communities cleaner, safer, and better organized.
+      </p>
+    </div>
+  </section>
+
+<%- include('./partials/footer') %>

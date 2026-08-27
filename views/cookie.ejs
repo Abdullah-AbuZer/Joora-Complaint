@@ -1,0 +1,49 @@
+<%- include('./partials/header') %>
+
+<div class="text-center mt-4 mb-4">
+  <h1><b>Preferences</b></h1>
+  <p>Choose your preferred language</p>
+</div>
+
+<div class="container" style="max-width: 500px;">
+
+  <% if (typeof success !== 'undefined') { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+
+  <div class="card p-4" style="border-left: 4px solid #f97316;">
+
+    <p class="fw-bold">Current Language: 
+      <span style="color: #f97316;">
+        <%= typeof currentLang !== 'undefined' ? currentLang : 'Not set' %>
+      </span>
+    </p>
+
+    <p class="fw-bold">Current Time: 
+      <span style="color: #f97316;" id="clock"></span>
+    </p>
+
+    <form action="/cookie" method="POST">
+      <label class="fw-bold mb-2">Select Language</label>
+      <select name="language" class="form-select mb-3">
+        <option value="English">English</option>
+        <option value="Arabic">Arabic</option>
+        <option value="French">French</option>
+      </select>
+      <button type="submit" class="btn w-100 fw-bold" style="background-color:#0a1628; color:white;">
+        Save Preference
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+document.getElementById("clock").textContent = now.toLocaleTimeString('en-US', { hour12: true });  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+<%- include('./partials/footer') %>

@@ -1,0 +1,56 @@
+
+<%- include('./partials/header') %>
+<div class="text-center mt-4 mb-4">
+  <h1><b>Create an Account</b></h1>
+  <p>Join Joora and start reporting city problems</p>
+</div>
+
+
+<div class=" container form-container "><!--container to contain everything(padding/responsive/max-width)-->
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <form action="/register" method="POST">
+
+    <div class="row">
+      <div class="col-md-6">
+        <label class="mb-2 mt-3 fw-bold">First Name</label>
+        <input type="text" class="form-control <%= typeof oldData !== 'undefined' && !oldData.firstName ? 'is-invalid' : '' %>" name="firstName" placeholder="Ahmed" value="<%= typeof oldData !== 'undefined' ? oldData.firstName : '' %>">
+      </div>
+      <div class="col-md-6">
+        <label class="mb-2 mt-3 fw-bold">Last Name</label>
+        <input type="text" class="form-control <%= typeof oldData !== 'undefined' && !oldData.lastName ? 'is-invalid' : '' %>" name="lastName" placeholder="Ali" value="<%= typeof oldData !== 'undefined' ? oldData.lastName : '' %>">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <label class="mb-2 mt-3 fw-bold">Email</label>
+        <input type="email" class="form-control <%= typeof oldData !== 'undefined' && !oldData.email ? 'is-invalid' : '' %>" name="email" placeholder="example@gmail.com" value="<%= typeof oldData !== 'undefined' ? oldData.email : '' %>">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label class="mb-2 mt-3 fw-bold">Password</label>
+        <input type="password" class="form-control <%= typeof oldData !== 'undefined' && !oldData.password ? 'is-invalid' : '' %>" name="password" placeholder="********">
+      </div>
+      <div class="col-md-6">
+        <label class="mb-2 mt-3 fw-bold">Confirm Password</label>
+        <input type="password" class="form-control <%= typeof oldData !== 'undefined' && !oldData.confirmPassword ? 'is-invalid' : '' %>" name="confirmPassword" placeholder="********">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <button type="submit" class="btn mt-4 mb-4 w-100 fw-bold" style="background-color:#0a1628; color:white;">
+          Register
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<%- include('./partials/footer') %>

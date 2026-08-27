@@ -1,0 +1,123 @@
+
+/*************************************************************************************************************/
+/*Contact CSS*/
+
+.form-container {
+    border : 2px solid #0a1628; /* border-line :solid*/ 
+    background-color: rgb(246, 244, 239);
+    border-radius: 15px;
+    max-width: 700px; /* but stop at 700px, do not become bigger */
+    height: auto; /* set height automatically from the content inside */
+    padding: 20px; /* empty space INSIDE the box, between the border and the form */
+    transition : 0.3s ;/* add a transition effect when the user hovers over the form */
+   
+    
+}
+.form-container:hover {
+    box-shadow: #f97316 0px 0px 10px; /* add a shadow when the user hovers over the form */
+
+}
+
+.label-design {
+    color : #0a1628;
+}
+
+/*************************************************************************************************************/
+.complaint-search-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.complaint-search-group {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.complaint-search-input {
+    flex: 1 1 320px;
+    min-height: 54px;
+    border: 2px solid #d1d5db;
+    border-radius: 14px;
+    padding: 0 18px;
+    box-shadow: none;
+}
+
+.complaint-search-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.15);
+}
+
+.complaint-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: #0a1628;
+    font-weight: 600;
+}
+
+.complaint-filter-button:hover,
+.complaint-filter-button:focus,
+.complaint-filter-button:active {
+    border-color: #f97316;
+    color: #0a1628;
+    background-color: #fff7ed;
+}
+
+.complaint-filter-icon {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.complaint-filter-menu {
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    padding: 8px;
+}
+
+.complaint-filter-menu .dropdown-item {
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.complaint-filter-menu .dropdown-item.active,
+.complaint-filter-menu .dropdown-item:active {
+    background-color: #f97316;
+    color: #ffffff;
+}
+
+.complaint-search-submit {
+    min-height: 54px;
+    padding: 0 22px;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.search-results-text {
+    margin-bottom: 1.5rem;
+    color: #334155;
+}
+
+.search-empty-state {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+@media (max-width: 767.98px) {
+    .complaint-search-group {
+        flex-direction: column;
+    }
+
+    .complaint-filter-button,
+    .complaint-search-submit {
+        justify-content: center;
+        width: 100%;
+    }
+}

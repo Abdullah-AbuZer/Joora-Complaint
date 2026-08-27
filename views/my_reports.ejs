@@ -1,0 +1,75 @@
+<%- include("./partials/header") %>
+<!-- A block-level element takes the width of its parent container and  if the available width decreases the text automatically wraps acording to the available space-->
+<!--hero section-->
+<div class = "hero text-center">
+   <div class="container"><!--container to contain everything(padding(left/right)/max-width)-->
+    <h1>My Reports</h1>
+    <p>Track the status and progress of the issues you have reported.</p>
+   </div>
+</div>
+
+<div class = "py-5"><!--py-5 adds vertical padding of 5 units-->
+    <div class="container"><!--container to contain everything(padding(left/right)/max-width)-->
+        <% if(reports && reports.length > 0) { %>  <!-- why check both ? because reports could be null or undefined or an empty array -->
+        <div class ="row  g-4"><!-- g-4 adds horizontal and vertical spacing of 4 units between columns and rows-->
+          <% for(let i =0 ; i < reports.length ; i++){  %>
+          <div class =" col-md-6"><!--md split on tablet and above-->
+             <div class ="problem-card" style = "background-color:rgb(230, 230, 230) ">
+                
+                   <div class ="d-flex justify-content-between mb-2"><!--d-flex == display:flex-->
+                        <h4 style =" color : #0d2953 ;" ><%= reports[i].title %></h4>  
+                        <div class="d-flex flex-column align-items-end gap-1" style="min-width: fit-content; margin-left: 12px;">
+                        <!-- d-flex: enable flexbox on this container -->
+                        <!-- flex-column: stack children vertically (badge on top, button below) -->
+                        <!-- align-items-end: push children to the right edge -->
+                        <!-- gap-1: 4px space between badge and button -->
+                        <!--min-width: fit-content : only take the width of the content, no more -->
+                        <!-- margin-left: space between title and this div -->
+                            <% if (reports[i].status ==="Open"){ %> 
+                            <span style="background-color: #f91616; color:white ;padding: 6px 15px; border-radius:12px ;font-weight:bold ;font-size: 0.85rem; "><%= reports[i].status %></span>
+                            <% } else if(reports[i].status === "In Progress"){ %>
+                            <span style="background-color: #f97316; color:white ;padding: 6px 15px;  border-radius: 12px; font-size: 0.85rem; font-weight: bold;"><%= reports[i].status %></span>
+                            <% } else { %>
+                            <span style="background-color: green; color: white ;padding: 6px 15px; border-radius: 12px; font-size: 0.85rem; font-weight: bold;"><%= reports[i].status %></span>
+                            <% } %>
+                            <span><button class="btn btn-danger  btn-sm" onclick="confirmRemove('<%= reports[i].web_id %>')">remove</button></span> 
+                        </div>     
+                    </div>
+            
+
+                    <p><strong>Category: </strong> <%= reports[i].category %></p>
+                   <p><span class="fa-solid fa-location-dot"></span><strong  > Location: </strong><%= reports[i].location.city %>, <%= reports[i].location.area %>, <%= reports[i].location.street %></p>
+                   <p><span class="fa-solid fa-calendar-days"></span><strong > Reported on: </strong><%= reports[i].date %></p>
+                   <p class = "text-muted"><%= reports[i].description %></p>
+             </div>
+          </div>
+          <% } %>
+        </div>
+        <% } else { %>
+            <div class = "text-center py-5">
+                <h3 class = "text-muted">You haven't submitted any reports yet.</h3>
+                <p>If you see an issue in your neighborhood, let us know!</p>
+                <a href = "/contact" class = "btn btn-orange">Submit a Report</a>
+            </div>
+            <% } %>
+    </div>
+</div>
+
+<script>
+
+    function confirmRemove(web_id){ 
+        if(confirm("Are you sure you want to remove this report?")){ // confirm(ok/cancel) // alter(ok)
+            window.location.href = "/remove/" + web_id; //redirect to remove route with web_id as parameter
+            if(success === 1){
+                alert("Report removed successfully.");
+            }
+            else{
+                alert("Operation failed.");
+            }
+            }
+        else{
+            alert("Operation canceled.");
+            }
+    }
+</script>
+<%- include("./partials/footer") %>

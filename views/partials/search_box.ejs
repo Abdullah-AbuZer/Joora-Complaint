@@ -1,0 +1,85 @@
+<%
+  var currentSearch = search || "";
+  var currentSearchBy = searchBy || "title";
+  var fieldLabels = {
+    id: "ID",
+    title: "Title",
+    status: "Status",
+    location: "Location",
+    date: "Date"
+  };
+%>
+
+<form action="/features" method="GET" class="complaint-search-form mb-4" role="search">
+  <div class="complaint-search-group">
+    <input
+      type="text"
+      name="search"
+      class="form-control complaint-search-input"
+      placeholder="Search complaints"
+      value="<%= currentSearch %>"
+      aria-label="Search complaints"
+    >
+
+    <input type="hidden" name="searchBy" value="<%= currentSearchBy %>" data-search-by-input>
+
+    <div class="dropdown">
+      <button
+        class="btn complaint-filter-button dropdown-toggle"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-label="Choose complaint field to search"
+      >
+        <img src="/images/search-filter.svg" alt="Search filter" class="complaint-filter-icon">
+        <span data-search-by-label><%= fieldLabels[currentSearchBy] %></span>
+      </button>
+
+      <ul class="dropdown-menu dropdown-menu-end complaint-filter-menu">
+        <% Object.keys(fieldLabels).forEach(function(field) { %>
+          <li>
+            <button
+              class="dropdown-item <%= currentSearchBy === field ? 'active' : '' %>"
+              type="button"
+              data-search-by-option="<%= field %>"
+              data-search-by-text="<%= fieldLabels[field] %>"
+            >
+              Search by <%= fieldLabels[field] %>
+            </button>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <button type="submit" class="btn btn-orange complaint-search-submit">Search</button>
+  </div>
+</form>
+
+<script>
+  (function () {
+    const searchForm = document.querySelector('.complaint-search-form');
+    if (!searchForm) {
+      return;
+    }
+
+    const searchByInput = searchForm.querySelector('[data-search-by-input]');
+    const searchByLabel = searchForm.querySelector('[data-search-by-label]');
+    const searchOptions = searchForm.querySelectorAll('[data-search-by-option]');
+
+    searchOptions.forEach(function (option) {
+      option.addEventListener('click', function () {
+        const selectedValue = option.getAttribute('data-search-by-option');
+        const selectedText = option.getAttribute('data-search-by-text');
+
+        searchByInput.value = selectedValue;
+        searchByLabel.textContent = selectedText;
+
+        searchOptions.forEach(function (menuOption) {
+          menuOption.classList.remove('active');
+        });
+
+        option.classList.add('active');
+      });
+    });
+  })();
+</script>

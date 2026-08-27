@@ -1,0 +1,106 @@
+<!-- no need to rewrite the <html> <body> .. , because they are already written in the header and footer-->
+<%- include('./partials/header') %> <!--this adds the header file to the contact file-->
+
+<!-- A block-level element takes the width of its parent container and  if the available width decreases the text automatically wraps acording to the available space-->
+
+<div class=" text-center mt-4 mb-4  ">
+    <!-- text-center ==> center the text
+         mt-4 ==> margin top 4
+         mb-4 ==> margin buttom 4  -->
+    <h1><b>Get In Touch</b></h1>
+    <p>do not hesitate to contact us </p>  
+</div>
+
+<div class=" container form-container "><!--container to contain everything(padding(left/right)/max-width)-->
+   <% if (typeof error !== 'undefined') { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+
+<% if (typeof success !== 'undefined') { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+    
+    <form action="/contact" method="post" > <!--a form for the user to enter data (action is the path that the form will be submitted to)-->
+        
+
+     <div class = "row"> <!-- second row for the issue title-->
+        <div class = "col-12">
+            <label for="title" class="mb-2 mt-3 fw-bold  label-design">Issue Title</label>
+            <input id="title" type="text" class="form-control <%= typeof oldData !=='undefined'&& !oldData.title? 'is-invalid': ''%> " placeholder="Broken Street Light on Airport Road" name="title" value="<%= typeof oldData !=='undefined'? oldData.title: '' %>">
+        </div>
+    </div>
+  <% /* %>
+    <div class = "row"> <!-- third row for the issue location-->
+        <div class = "col-12">
+            <label for="issue-location" class="mb-2 mt-3 fw-bold  label-design">IssueLocation</label>
+            <input id="issue-location" type="text" class="form-control <%= typeof oldData !=='undefined'&& !oldData.issueLocation? 'is-invalid': ''%> " placeholder="City/Neighborhood/Street" name="issueLocation" value="<%= typeof oldData !=='undefined'? oldData.issueLocation: '' %>">
+        </div>
+    </div>
+ <% */ %>
+     <div class = "row"> <!--this row containt 12 columns ,4 for each -->
+       <div class = "col-md-4"><!--city-->
+            <label for="city" class="mb-2 mt-3 label-design" ><b>City</b></label>
+            <input id="city" type="text" class="form-control <%= typeof oldData !== 'undefined' && !oldData.email ? 'is-invalid' : '' %>"  placeholder="Amman" name="city" value="<%= typeof oldData !=='undefined'? oldData.email: '' %>">
+            <!--form-control  ==> make the input a block level display and gives it a simple design(for border/border-radius/padding) and a 100% width -->
+
+       </div>
+       
+       <div class = "col-md-4"><!--area-->
+            <label for="area" class="mb-2 mt-3  label-design"><b>Area</b></label>
+            <input id="area" type="text" class="form-control <%= typeof oldData !== 'undefined' && !oldData.fullName ? 'is-invalid' : '' %> " placeholder="Airport Road" name="area" value="<%= typeof oldData !=='undefined'? oldData.fullName: '' %>">
+
+
+        </div>
+         <div class = "col-md-4"><!--street-->
+            <label for="street" class="mb-2 mt-3  label-design"><b>Street</b></label>
+            <input id="street" type="text" class="form-control <%= typeof oldData !== 'undefined' && !oldData.fullName ? 'is-invalid' : '' %> " placeholder="Elm Street Corner" name="street" value="<%= typeof oldData !=='undefined'? oldData.fullName: '' %>">
+
+
+        </div>
+    </div>
+
+  
+
+    <div class = "row"> <!-- fourth row for the issue type-->
+       <div class="col-md-6">
+          <label for="issueType" class="mb-2 mt-3 fw-bold label-design" >Issue Category</label>
+          <!--you can use (fw-bold) instead of using <b></b> -->
+          <select id="issueType" class="form-control <%= typeof oldData !== 'undefined' && !oldData.issueCategory ? 'is-invalid' : '' %>" name="issueCategory">
+            
+            <option selected disabled value="">Choose the type of problem</option>
+            <% 
+              var categories = ['🚧 Pothole', '💡 Streetlight', '🗑️ Garbage', '💧 Water Leakage', '🛑 Damaged Signs', '⚠️ Other']; 
+              for (var i = 0; i < categories.length; i++) { 
+            %>
+              <option value="<%= categories[i] %>"><%= categories[i] %></option>
+            <% } %>
+          </select>
+          <!-- we use (<% %>) ==> for the javascript code only
+               we use (<%= %>)==> when there is a changeble value we want to print -->
+        </div>
+      
+
+    </div>
+    <div class = "row"><!--fifth row for the description-->
+       <div class = "col-12">
+            <label for="Description" class="mb-2 mt-3 fw-bold label-design">Description</label>
+            <textarea id="Description" rows="3" class="form-control" name="Description"></textarea>
+        </div>
+    </div>
+
+    <div class = "row"> <!--sixth row for the submit button-->
+        <div class = "col-12">
+            <button class = "btn mt-3 w-100 fw-bold" style="background-color:#0a1628 ;color:white;" type="submit">Submit</button>
+            <!--btn ==> to give a simple design to the button (cursor/border-radius/padding)
+                mt-3 ==> top margin
+                w-100 ==> 100% width
+                fw-bold ==> bold text -->
+        </div>
+    </div>
+    </form>
+</div>
+
+
+<%- include('./partials/footer') %> <!--this adds the footer file to the contact file-->
+
