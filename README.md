@@ -1,123 +1,117 @@
- Joora : Complaint & Issue Reporting System
+# Joora — City Problem Reporting Platform
 
-    1. Project Description
-    2. Problem Statement
-    3. Proposed Solution
-    4. Dependencies
-    5. Project Structure
-    6. Team & Roles (Phase 1)
-    7. Technical Features
-    8. Project Routes
-    9. how to run
+Joora is a web platform that lets citizens report city problems (potholes, garbage, broken street lights, water leaks, etc.), track the status of their reports, and lets admins manage and resolve reports through a dedicated Admin Panel.
 
-============================================================================================================
-1. Project Description
+**Live Demo:** [https://joora-complaint.onrender.com](https://joora-complaint.onrender.com)
 
-    Joora is a Complaint & Issue Reporting System is a web application that connects residents with city officials. Residents can report local infrastructure issues such as potholes,
-    broken streetlights, or uncollected trash instantly. Admins can manage these reports, update their status, and ensure issues are resolved efficiently. The system is built using Node.js, Express,
-    and EJS, with a responsive interface using Bootstrap.
+> ⚠️ **Note:** The app is hosted on Render's free tier, so the server may take **30–60 seconds** to spin up on the first request if it has been inactive. Please be patient on first load.
+>
+> ⚠️ **Note:** The database is hosted on MongoDB Atlas free tier. If the app shows a database connection error, the Atlas cluster may have been **paused due to inactivity**.
 
-============================================================================================================
+---
 
-2. Problem Statement
+## Features
 
-    What is the problem?  ==>  Residents cannot easily report local issues like potholes, broken streetlights, or trash.
+- **Report Submission** — Citizens can submit complaints with a title, category, description, and location (city / area / street).
+- **My Reports** — Logged-in users can view and track the status of the reports they've submitted, and remove their own reports.
+- **Authentication** — Register/login system using `express-session`, with session-based user state available across all pages.
+- **Admin Panel** — Admin-only dashboard with:
+  - Summary cards (overview stats)
+  - Full reports table with status updates and delete actions
+  - Users table with role management (Make Admin / Remove Admin)
+  - Route protection: non-admins are redirected with a flash message if they try to access admin routes
+- **Statistics** — `/statistics` route showing aggregated data on reports (via MongoDB aggregation queries).
+- **Search & Filter** — Search reports/complaints by title, status, location, date, etc.
+- **Cookie Preferences** — Language preference stored via cookies.
+- **Responsive Design** — Built with Bootstrap 5.
 
-    Who is affected?  ==>   Every citizen, driver, and pedestrian in the city is affected by these safety hazards.
+---
 
-    Why does the current situation fail?  ==>  Traditional methods like phone calls are slow, unorganized, and provide no way 
-    to track if a fix is happening.
+## Tech Stack
 
-    How will a Node.js app improve it?  ==>  It provides a 24/7 digital platform for instant reporting, organized tracking, and direct feedback.
+| Layer | Technology |
+|---|---|
+| Runtime | Node.js |
+| Framework | Express.js |
+| Templating | EJS |
+| Styling | Bootstrap 5 + custom CSS (CSS variables for theming) |
+| Database | MongoDB Atlas (via Mongoose) |
+| Auth/Sessions | express-session, cookie-parser |
+| Validation | express-validator |
+| Dev Tools | nodemon |
+| Hosting | Render (app) + MongoDB Atlas (database) |
 
-    What data needs to be stored in MongoDB?  ==>  We will store User Profiles (accounts), Issue Categories, Location Data, and the Live Status of every repair request.
+---
 
-============================================================================================================
+## Project Structure (Key Files)
 
-3. Proposed Solution
-
-    Our web application acts as a bridge between the city and its people:
-
-    General Public (Guests): Can view a dashboard of recently resolved community issues.
-    Registered Users       : Can log in to submit new reports and track their own complaint history.
-    Administrators         : Use a special dashboard to manage the database and update report statuses from "Pending" to "Resolved."
-
-============================================================================================================
-
-4. Dependencies
-
-    This project uses the following libraries and frameworks:
-    Node.js (v18.x or later)
-    Express (v4.x)
-    EJS (v3.x)
-    Bootstrap (v5.x)
-
-============================================================================================================
-
-5. Project Structure
-
-├── app.js                 # Core server file
-├── package.json           # Node.js dependencies and scripts
-├── .gitignore             # Ignore node_modules and other files
-├── README.md              # Project documentation
+```
+├── app.js                 # Main entry point — Express setup, middleware, session config
+├── db.js                  # MongoDB connection logic
+├── model/
+│   ├── user.js             # User schema (Mongoose)
+│   └── report.js           # Report schema (Mongoose)
 ├── routes/
-│   └── index.js           # Routing system
-├── public/
-│   └── css/
-│     └── style.css      # Main stylesheet
+│   └── index.js            # All app routes
 ├── views/
+│   ├── partials/
+│   │   ├── header.ejs
+│   │   ├── footer.ejs
+│   │   └── search_box.ejs
 │   ├── home.ejs
 │   ├── about.ejs
 │   ├── features.ejs
-│   ├── item.ejs
+│   ├── item_detail.ejs
 │   ├── contact.ejs
-│   ├── 404.ejs
-│   └── partials/
-│       ├── header.ejs
-│       └── footer.ejs
+│   ├── my_reports.ejs
+│   ├── login.ejs
+│   ├── register.ejs
+│   ├── cookie.ejs
+│   └── 404.ejs
+└── public/
+    └── css/style.css       # Single stylesheet, includes theming
+```
 
-============================================================================================================
+---
 
-6. Team & Roles
+## Getting Started (Local Setup)
 
-    Eyass: Set up the server and the Home page.
-    Hisham: Developed the Features and item_detail pages.
-    Ihab: Built the about page .
-    Abdullah: Created the Header, Footer, and 404 page.
-    Zaid: Managed routing, built the contact page, and wrote the README.
+### Prerequisites
+- Node.js installed
+- A MongoDB Atlas connection string (or local MongoDB instance)
 
-============================================================================================================
+### Installation
 
-7. Technical Features
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Abdullah-AbuZer/Joora-Complaint.git
+   cd <repo-folder>
+   ```
 
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-  Dynamic Context: We pass data from routes to EJS views so pages can display unique information (like IDs).
+3. Create a `.env` file in the root directory with your own MongoDB connection string:
+   ```
+   MONGO_URI=your_mongodb_atlas_connection_string
+   ```
+   > Each team member uses their own local `.env` file — it is not committed to GitHub.
 
-  Template Inheritance: Reusable `header.ejs` and `footer.ejs` are shared across all pages.
+4. Run the app:
+   ```bash
+   npm start
+   ```
 
-  Advanced Routing: Supports normal and dynamic URLs (like pages with IDs).
+5. Open your browser at:
+   ```
+   http://localhost:3000
+   ```
 
-  Responsive UI Basics: Bootstrap classes are applied for layout and styling consistency.
+---
 
-  Static Files : A `/public` folder is set up for CSS and images.
+## Known Notes
 
-============================================================================================================
-
-8. Project Routes (Current Phase)
-
-    Our routing system is flexible, supporting multiple entry points for each view:
-    
-    Home: / or /home  => Community home (home page) .
-    About: /about => Team information & project background (about page).
-    Features: /features => what we offer (features page).
-    Contact: /contact or  => Submit a new complaint (contact page).
-    Report: /report/:id or /report_detail/:id or /item_detail/:id or /item/:id => report tracking (item_detail page).
-
-============================================================================================================
-
-9. How to Run
-
-    git clone [repository-url]
-    npm install
-    npm start
-    (Running on http://localhost:3000)
+- **"Cannot connect to database" locally or on Render:** Most likely the MongoDB Atlas cluster is paused (free tier clusters pause after a period of inactivity).
+- **Slow first load on the live demo:** Render's free tier spins the server down after inactivity. The first request after a period of inactivity can take up to a minute to respond.
